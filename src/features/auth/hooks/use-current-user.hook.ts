@@ -1,18 +1,19 @@
 import { useGetCurrentUserQuery } from "../api/auth.api";
-import type { User } from "../types/user";
+import type { User } from "../types/User";
+import type { UserPayload } from "../types/UserPayload";
 
 interface UseCurrentUserReturn {
-	user: User | null;
+	userPayload: UserPayload<User> | null;
 	loading: boolean;
 	error: string | null;
 	refetch: () => void;
 }
 
 export function useCurrentUser(): UseCurrentUserReturn {
-	const { data: user, isLoading, error, refetch } = useGetCurrentUserQuery();
+	const { data: userPayload, isLoading, error, refetch } = useGetCurrentUserQuery();
 
 	return {
-		user: user || null,
+		userPayload: userPayload || null,
 		loading: isLoading,
 		error: error ? "Failed to fetch user data" : null,
 		refetch,
